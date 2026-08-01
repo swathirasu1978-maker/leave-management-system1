@@ -1,0 +1,131 @@
+{
+  "info": {
+    "name": "Employee Leave Management System",
+    "description": "Postman collection for Glenwood Systems Spring Boot assignment - Leave Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "leaveId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1. Apply for Leave (Valid)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/leaves",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeId\": 101,\n  \"employeeName\": \"Arun Kumar\",\n  \"leaveType\": \"CASUAL_LEAVE\",\n  \"startDate\": \"2026-08-10\",\n  \"endDate\": \"2026-08-12\",\n  \"reason\": \"Family function\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Apply for Leave - Start After End (Negative)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/leaves",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeId\": 102,\n  \"employeeName\": \"Priya S\",\n  \"leaveType\": \"SICK_LEAVE\",\n  \"startDate\": \"2026-08-15\",\n  \"endDate\": \"2026-08-12\",\n  \"reason\": \"Fever\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Apply for Leave - Overlapping (Negative)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/leaves",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeId\": 101,\n  \"employeeName\": \"Arun Kumar\",\n  \"leaveType\": \"EARNED_LEAVE\",\n  \"startDate\": \"2026-08-11\",\n  \"endDate\": \"2026-08-13\",\n  \"reason\": \"Trip\"\n}"
+        }
+      }
+    },
+    {
+      "name": "4. Apply for Leave - Missing Fields (Validation)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/leaves",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employeeId\": 103\n}"
+        }
+      }
+    },
+    {
+      "name": "5. View All Leave Requests",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/leaves"
+      }
+    },
+    {
+      "name": "6. View Leave by ID (Valid)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/leaves/{{leaveId}}"
+      }
+    },
+    {
+      "name": "7. View Leave by ID - Not Found (Negative)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/leaves/99999"
+      }
+    },
+    {
+      "name": "8. View Leaves by Employee ID (Valid)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/leaves/employee/101"
+      }
+    },
+    {
+      "name": "9. View Leaves by Employee ID - Invalid ID (Boundary)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/leaves/employee/0"
+      }
+    },
+    {
+      "name": "10. Approve Leave (Valid)",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/leaves/{{leaveId}}/approve"
+      }
+    },
+    {
+      "name": "11. Approve Leave - Already Approved (Negative)",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/leaves/{{leaveId}}/approve"
+      }
+    },
+    {
+      "name": "12. Reject Leave - Already Rejected (Negative)",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/leaves/{{leaveId}}/reject"
+      }
+    },
+    {
+      "name": "13. Cancel Leave (Valid, on a PENDING leave)",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/leaves/2/cancel"
+      }
+    },
+    {
+      "name": "14. Cancel Leave - Already Approved (Negative)",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/leaves/{{leaveId}}/cancel"
+      }
+    }
+  ]
+}
